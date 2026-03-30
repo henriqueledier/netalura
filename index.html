@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Conteúdo principal da página -->
+    <main>
+        <!-- Cabeçalho com título da seção -->
+        <header>
+            <h1>Netflix</h1>
+            <h2>Quem está assistindo?</h2>
+        </header>
+        
+        <!-- Seção de perfis: cada perfil é um item de lista (semantica) -->
+        <section class="profiles" aria-label="Lista de perfis de usuários">
+            <ul class="profiles-list">
+                <li>
+                    <ol>
+                        <li class="profile">
+                            <a href="catalogo/catalogo/catalogo.html" class="Perfil">
+                            <figure>
+                                <img src="assets/perfil 1.jpg" alt="Foto do perfil do usuário 1">
+                                <figcaption>HENRIQUE</figcaption>
+                            </figure>
+                            </a>
+                        </li>
+                        <li class="profile">
+                            <a href="catalogo/catalogo/catalogo.html" class="Perfil">
+                            <figure>
+                                <img src="assets/perfil 2.jpg" alt="Foto do perfil do usuário 2">
+                                <figcaption>MARCIO</figcaption>
+                            </figure>
+                            </a>
+                        </li>
+                        <li class="profile">
+                            <a href="catalogo/catalogo/catalogo.html" class="Perfil">
+                            <figure>
+                                <img src="assets/perfil 3.jpg" alt="Foto do perfil do usuário 3">
+                                <figcaption>ARIADINA</figcaption>
+                            </figure>
+                            </a>
+                        </li>
+                        <li class="profile">
+                            <a href="catalogo/catalogo/catalogo.html" class="Perfil">
+                            <figure>
+                                <img src="assets/perfil 4.jpg" alt="Foto do perfil do usuário 4">
+                                <figcaption>YASMIM</figcaption>
+                            </figure>
+                            </a>
+                        </li>
+                    </ol>
+                </li>
+            </ul>
+        </section>
+
+        </section>
+
+    </main>
+    <footer>
+        <div class="footer-buttons">
+            <button id="themeToggle" class="theme-toggle" aria-label="Mudar modo escuro/claro">🌙</button>
+            <button id="addProfile" class="add-profile" aria-label="Adicionar perfil">+</button>
+            <button id="manageProfiles" class="manage-profiles" aria-label="Gerenciar perfis">Gerenciar perfis</button>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const initialTheme = savedTheme ? savedTheme : (prefersDark ? 'dark' : 'light');
+
+        document.body.classList.toggle('light-mode', initialTheme === 'light');
+        themeToggle.textContent = initialTheme === 'light' ? '☀️' : '🌙';
+
+        function setTheme(theme) {
+            document.body.classList.toggle('light-mode', theme === 'light');
+            localStorage.setItem('theme', theme);
+            themeToggle.textContent = theme === 'light' ? '☀️' : '🌙';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isLight = document.body.classList.toggle('light-mode');
+            setTheme(isLight ? 'light' : 'dark');
+        });
+    </script>
+    <script src="script.js">
+
+    </script>
+
+</body>
+</html>
